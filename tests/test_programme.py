@@ -67,7 +67,21 @@ class TestRobot(unittest.TestCase):
         self.assertIsNone(r[("Lens / Marseille", "C")])     # autre sport
         self.assertEqual(r[("Nice / Lyon", "A")], 1)        # foot au petit matin
         self.assertEqual(r[("Auxerre / Paris FC", "A")], 1) # journée déjà passée
-        self.assertIn("football|lens / marseille", vus)
+        self.assertIn("football|lens / marseille|", vus)
+
+    def test_meme_affiche_nouveau_match(self):
+        # Amical en novembre puis Euro en décembre : le match de l'Euro n'est pas une rediff
+        h = lambda txt: P.date_xmltv(txt)
+        vus = {}
+        amical = [{"c": "A", "d": h("20261126193000 +0100"), "t": "Allemagne / France", "sp": "Handball", "st": "Match de préparation"}]
+        P.marquer_rediffs(amical, vus)
+        euro = [{"c": "B", "d": h("20261213180000 +0100"), "t": "Allemagne / France", "sp": "Handball", "st": "Euro féminin"},
+                {"c": "C", "d": h("20261214100000 +0100"), "t": "Allemagne / France", "sp": "Handball", "st": "Euro féminin"},
+                {"c": "D", "d": h("20261230180000 +0100"), "t": "Allemagne / France", "sp": "Handball", "st": "Euro féminin"}]
+        P.marquer_rediffs(euro, vus)
+        self.assertIsNone(euro[0].get("redif"))    # vrai match de l'Euro
+        self.assertEqual(euro[1].get("redif"), 1)  # rediffusion le lendemain matin
+        self.assertIsNone(euro[2].get("redif"))    # plus de 4 jours après : nouveau match
 
     def test_indices_dans_le_resume(self):
         d = P.date_xmltv("20261117140000 +0100")

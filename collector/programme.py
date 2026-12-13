@@ -67,6 +67,7 @@ MOIS = ["janvier", "fevrier", "mars", "avril", "mai", "juin", "juillet", "aout",
 # Sports dont aucun match n'est diffusé en direct au petit matin (heure de Paris) :
 # une affiche entre 1 h et 11 h 30 est forcément une rediffusion.
 SPORTS_PAS_LE_MATIN = ["Football", "Handball"]
+JOURS_REDIF = 4  # au-delà, une même affiche est un nouveau match (match retour, Euro après un amical...)
 JOURS_HISTORIQUE = 21  # durée pendant laquelle on se souvient d'un match déjà diffusé
 
 
@@ -160,7 +161,10 @@ def cle_match(p):
     """'Paris FC / Monaco' -> 'football|paris fc / monaco' (None si ce n'est pas une affiche)."""
     if " / " not in p["t"]:
         return None
-    return p["sp"].lower() + "|" + re.sub(r"\s+", " ", sans_accents(p["t"])).strip()
+    # La compétition fait partie de la clé : un match amical Allemagne / France
+    # puis le même duel à l'Euro sont deux matchs différents.
+    comp = re.sub(r"[^a-z0-9 ]", "", sans_accents(p.get("st", "").split(" · ")[0])).strip()
+    return p["sp"].lower() + "|" + re.sub(r"\s+", " ", sans_accents(p["t"])).strip() + "|" + comp
 
 
 def journee(p):
@@ -178,8 +182,9 @@ def journee(p):
 def marquer_rediffs(progs, vus):
     """Repère les rediffusions en comparant les diffusions entre elles.
 
-    - Une affiche déjà diffusée plus de 3 h avant (dans ce programme ou lors
-      d'un passage précédent du robot, mémorisé dans 'vus') est une rediff.
+    - Une affiche de la même compétition déjà diffusée entre 3 h et 4 jours
+      avant (dans ce programme ou lors d'un passage précédent du robot,
+      mémorisé dans 'vus') est une rediff.
     - Un match d'une journée de championnat plus ancienne qu'une journée déjà
       diffusée avant lui est une rediff.
     - Une affiche de foot ou de hand au petit matin est une rediff.
@@ -195,7 +200,8 @@ def marquer_rediffs(progs, vus):
                 p["redif"] = 1
         if cle:
             premier = vus.get(cle)
-            if premier is not None and p["d"] - premier > 3 * 3600:
+            # Rediff : même match repassé entre 3 h et 4 jours après la première diffusion
+            if premier is not None and 3 * 3600 < p["d"] - premier <= JOURS_REDIF * 86400:
                 p["redif"] = 1
             if premier is None or p["d"] < premier:
                 vus[cle] = p["d"]
