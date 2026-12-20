@@ -1,20 +1,20 @@
 {
- "maj": 1797707114,
+ "maj": 1797759769,
  "source": "https://xmltvfr.fr/xmltv/xmltv.xml.gz",
- "programmes": 389,
- "chaines": 40,
+ "programmes": 394,
+ "chaines": 43,
  "par_sport": {
-  "Football": 143,
-  "Sports d'hiver": 105,
-  "Rugby": 37,
-  "Basket": 30,
-  "Cyclisme": 28,
+  "Football": 135,
+  "Sports d'hiver": 115,
+  "Rugby": 36,
+  "Basket": 33,
+  "Cyclisme": 32,
   "Sports mécaniques": 19,
-  "Handball": 14,
-  "Équitation": 7,
-  "Hockey": 3,
-  "Sports nautiques": 2,
-  "Athlétisme": 1
+  "Handball": 13,
+  "Équitation": 6,
+  "Sports nautiques": 3,
+  "Hockey": 1,
+  "Tennis": 1
  },
- "duree_s": 7
+ "duree_s": 12
 }
