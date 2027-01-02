@@ -122,6 +122,47 @@ h2::after{content:"";flex:1;height:1px;background:var(--trait)}
 button,.jour,.puce,.prog{transition:transform 160ms cubic-bezier(.23,1,.32,1)}
 button:active,.jour:active,.puce:active{transform:scale(.97)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* Onglets */
+.onglets{display:flex;gap:4px;margin-top:10px;background:rgba(255,255,255,.08);border-radius:12px;padding:4px}
+.onglet{flex:1;padding:9px 6px;border-radius:9px;color:#d9e6e0;font-weight:700;font-size:14.5px;transition:transform 160ms cubic-bezier(.23,1,.32,1)}
+.onglet:active{transform:scale(.97)}
+.onglet.actif{background:#fff;color:var(--vert)}
+body.vue-mondial .jours,body.vue-mondial #zoneRech,body.vue-mondial #bRech,body.vue-mondial #bReg,body.vue-mondial #bandeau,body.vue-mondial .filtres,body.vue-mondial #liste{display:none!important}
+body.vue-mondial .onglets{margin-bottom:12px}
+/* Mondial */
+.mondial{padding:0 14px}
+.hero{margin:14px 0 4px;border-radius:18px;padding:16px;background:linear-gradient(135deg,#0c3b2e,#14614a 60%,#1d7a5c);color:#fff;position:relative;overflow:hidden}
+.hero h3{margin:0;font-size:19px;letter-spacing:-.02em}
+.hero .sous{opacity:.85;font-size:13.5px;margin-top:3px}
+.hero .compte{display:inline-block;margin-top:10px;background:var(--citron);color:var(--vert);font-weight:800;border-radius:8px;padding:4px 10px;font-size:13.5px}
+.hero .droits{margin-top:10px;font-size:12.5px;line-height:1.4;opacity:.9}
+.hero .ballon{position:absolute;right:-8px;top:-6px;font-size:76px;opacity:.18;transform:rotate(-12deg)}
+.mfiltres{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:12px 0 4px}
+.mfiltres::-webkit-scrollbar{display:none}
+.mfiltres .puce{padding-left:12px}
+.mfiltres .puce.actif{background:var(--encre);color:#fff;border-color:var(--encre)}
+.mjour{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--doux);margin:20px 2px 8px;display:flex;align-items:center;gap:8px}
+.mjour::after{content:"";flex:1;height:1px;background:var(--trait)}
+.mjour.auj{color:var(--rouge);font-weight:800}
+.mm{display:flex;gap:10px;align-items:center;background:var(--carte);border-radius:14px;padding:11px 12px;margin-bottom:8px;box-shadow:0 0 0 1px var(--trait);border-left:5px solid #e8590c}
+.mm.bleus{border-left-color:#1d4ed8;background:linear-gradient(90deg,#eef3ff,#fff 55%)}
+.mm.possible{border-left-style:dashed;border-left-color:#1d4ed8}
+.mm.fini{opacity:.5}
+.mm.live{box-shadow:0 0 0 2px var(--rouge)}
+.mh{flex:0 0 50px;font-variant-numeric:tabular-nums}
+.mh b{display:block;font-size:17px;font-weight:800;letter-spacing:-.3px}
+.mh span{font-size:11px;color:var(--doux)}
+.meq{flex:1;min-width:0}
+.eq{display:flex;align-items:center;gap:7px;font-weight:700;font-size:15px;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.eq .dr{flex-shrink:0;font-size:19px;width:24px;text-align:center}
+.eq.place{font-weight:600;color:var(--doux);font-size:14px}
+.eq .pl{flex-shrink:0;width:24px;height:20px;border-radius:5px;background:#ece8dd;color:var(--doux);font-size:11px;font-weight:800;display:grid;place-items:center}
+.minfo{font-size:12px;color:var(--doux);margin-top:3px}
+.mnote{font-size:12px;color:#1d4ed8;font-weight:600;margin-top:3px}
+.mtv{flex:0 0 auto;max-width:38%;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.mtv .chaine{margin-left:0;max-width:100%}
+.mtv .ok{font-size:10.5px;color:var(--vert2);font-weight:700}
+.mtv .prev{background:#5f6b65}
 </style>
 </head>
 <body>
@@ -133,6 +174,10 @@ button:active,.jour:active,.puce:active{transform:scale(.97)}
       <button class="icone" id="bMaj" aria-label="Mettre à jour"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg></button>
       <button class="icone" id="bReg" aria-label="Mes sports et chaînes"><svg viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></button>
     </div>
+    <div class="onglets" role="tablist">
+      <button class="onglet actif" data-vue="prog" role="tab">📺 Programme</button>
+      <button class="onglet" data-vue="mondial" role="tab">🤾 Mondial hand</button>
+    </div>
     <div class="recherche" id="zoneRech"><input id="rech" type="search" placeholder="Équipe, compétition, joueur..." autocomplete="off"></div>
     <nav class="jours" id="jours"></nav>
   </header>
@@ -142,6 +187,7 @@ button:active,.jour:active,.puce:active{transform:scale(.97)}
     <div class="bascules" id="bascules"></div>
   </section>
   <main id="liste"></main>
+  <section id="mondial" class="mondial" hidden></section>
   <div class="pied"><p class="info" id="info"></p><button class="majbtn" id="bMaj2">↻ Mettre à jour</button></div>
   <div class="toast" id="toast"></div>
 </div>
@@ -328,16 +374,105 @@ async function maj(){
   $("bMaj").classList.add("tourne");
   try { const reg = await navigator.serviceWorker?.getRegistration(); if (reg) await reg.update(); } catch(e) {}
   const avant = META && META.maj;
-  await charger();
+  await Promise.all([charger(), chargerMondial()]);
   $("bMaj").classList.remove("tourne");
   if (!META) toast("Pas de connexion, programme inchangé");
   else toast((avant && META.maj === avant ? "Déjà à jour" : "Programme mis à jour") + " · robot passé à " + hhmm(META.maj));
 }
 $("bMaj").onclick = maj;
 $("bMaj2").onclick = () => { scrollTo({top:0, behavior:"smooth"}); maj(); };
+// ---------- Onglet Mondial de handball ----------
+const DRAPEAU = {"Allemagne":"🇩🇪","Serbie":"🇷🇸","Tunisie":"🇹🇳","Uruguay":"🇺🇾","Égypte":"🇪🇬","Italie":"🇮🇹","Cap-Vert":"🇨🇻","Arabie saoudite":"🇸🇦","Croatie":"🇭🇷","Espagne":"🇪🇸","Chili":"🇨🇱","Turquie":"🇹🇷","France":"🇫🇷","Argentine":"🇦🇷","Brésil":"🇧🇷","Koweït":"🇰🇼","Suède":"🇸🇪","Norvège":"🇳🇴","Grèce":"🇬🇷","Qatar":"🇶🇦","Portugal":"🇵🇹","Îles Féroé":"🇫🇴","Pologne":"🇵🇱","Algérie":"🇩🇿","Danemark":"🇩🇰","Slovénie":"🇸🇮","États-Unis":"🇺🇸","Angola":"🇦🇴","Islande":"🇮🇸","Macédoine du Nord":"🇲🇰","Bahreïn":"🇧🇭","Japon":"🇯🇵"};
+let MONDIAL = null, vue = lire("vue", "prog"), mFiltre = lire("mfiltre", "tous");
+const PHASES = [["tous","Tous"],["bleus","🇫🇷 Les Bleus"],["Tour préliminaire","Tour préliminaire"],["Tour principal","Tour principal"],["finale","Phase finale"],["Coupe du Président","Coupe du Président"]];
+function nomEq(m, i){ const g = m.guide; return g ? g["e"+i] : m["e"+i].nom; }
+function estBleus(m){ return nomEq(m,1) === "France" || nomEq(m,2) === "France"; }
+// Tour principal : la France jouera les matchs de l'une des places 1D, 2D ou 3D
+function rangBleus(m){
+  if (m.guide || m.tour !== "Tour principal") return 0;
+  const c = [m.e1.code, m.e2.code].find(x => /^\dD$/.test(x || ""));
+  return c ? +c[0] : 0;
+}
+function ligneEq(m, i){
+  const n = nomEq(m, i), e = m["e"+i];
+  if (DRAPEAU[n]) return `<div class="eq"><span class="dr">${DRAPEAU[n]}</span>${esc(n)}</div>`;
+  if (m.guide) return `<div class="eq"><span class="dr">🏳️</span>${esc(n)}</div>`;
+  const code = /^\d[A-H]$/.test(e.code || "") ? e.code[1] + e.code[0] : "?";
+  return `<div class="eq place"><span class="pl">${esc(code)}</span>${esc(e.nom)}</div>`;
+}
+function carteMondial(m, n){
+  const d = m.guide ? m.guide.d : m.d, fin = d + 105*60;
+  const live = d <= n && fin > n, fini = fin <= n;
+  const ch = m.guide ? m.guide.ch : [m.tv];
+  const tv = `<span class="chaine${m.guide ? "" : " prev"}">${esc(ch[0].replace(/ Uber Eats/i,""))}</span>`
+    + (ch.length > 1 ? `<span class="minfo">+ ${ch.slice(1).map(esc).join(", ")}</span>` : "")
+    + (m.guide ? `<span class="ok">✓ guide TV</span>` : "");
+  const heure = (m.hinc && !m.guide) ? `<b>--:--</b><span>à venir</span>` : `<b>${hhmm(d)}</b><span>${live ? "EN COURS" : fini ? "terminé" : ""}</span>`;
+  return `<div class="mm${estBleus(m) ? " bleus" : ""}${mFiltre === "bleus" && rangBleus(m) ? " possible" : ""}${fini ? " fini" : ""}${live ? " live" : ""}">
+    <div class="mh">${heure}</div>
+    <div class="meq">${ligneEq(m,1)}${ligneEq(m,2)}
+      <div class="minfo">${esc(m.g)} · ${esc(m.ville)}</div>
+      ${mFiltre === "bleus" && rangBleus(m) ? `<div class="mnote">🇫🇷 Si la France finit ${rangBleus(m) === 1 ? "1re" : rangBleus(m)+"e"} du groupe D · en clair sur L'Équipe</div>` : m.note && !m.guide ? `<div class="mnote">${esc(m.note)}</div>` : ""}
+    </div>
+    <div class="mtv">${tv}</div>
+  </div>`;
+}
+function afficherMondial(defiler){
+  const el = $("mondial");
+  if (!MONDIAL){ el.innerHTML = `<div class="vide"><b>🤾</b>Calendrier du Mondial indisponible pour le moment.</div>`; return; }
+  const n = Date.now()/1000, debut = MONDIAL.matchs[0].d, finM = MONDIAL.matchs[MONDIAL.matchs.length-1].d + 7200;
+  const jours = Math.ceil((cleJourTs(debut) - cleJourTs(n)) / 86400);
+  const compte = n < debut ? (jours <= 1 ? "Coup d'envoi demain" : `Coup d'envoi dans ${jours} jours`) : n < finM ? "🔴 Le Mondial est en cours" : "Mondial terminé";
+  const liste = MONDIAL.matchs.filter(m => mFiltre === "tous" ? true : mFiltre === "bleus" ? (estBleus(m) || rangBleus(m) > 0) : mFiltre === "finale" ? ["Quarts de finale","Demi-finales","Classement","Finale"].includes(m.tour) : m.tour === mFiltre);
+  let html = `<div class="hero"><span class="ballon">🤾</span><h3>Mondial de handball 2027</h3>
+    <div class="sous">En Allemagne, du 13 au 31 janvier · 32 équipes · 112 matchs</div>
+    <span class="compte">${compte}</span>
+    <div class="droits">📺 Tous les matchs sur beIN SPORTS. En clair sur L'Équipe : les matchs des Bleus au tour principal, un quart, une demie, la 3e place et la finale.</div></div>
+    <div class="mfiltres">${PHASES.map(([k,l]) => `<button class="puce${mFiltre === k ? " actif" : ""}" data-mf="${k}">${l}</button>`).join("")}</div>`;
+  if (mFiltre === "bleus") html += `<p class="minfo" style="margin:6px 2px 0">Après le 1er tour, le programme des Bleus dépend de leur place dans le groupe D : les trois possibilités sont affichées, puis remplacées par les vrais matchs dès que le guide TV les annonce.</p>`;
+  let jourPrec = "", auj = cleJour(n);
+  for (const m of liste){
+    const d = m.guide ? m.guide.d : m.d, k = cleJour(d);
+    if (k !== jourPrec){
+      jourPrec = k;
+      html += `<div class="mjour${k === auj ? " auj" : ""}" id="mj-${k}">${k === auj ? "Aujourd'hui · " : ""}${new Date(d*1000).toLocaleDateString("fr-FR",{timeZone:"Europe/Paris",weekday:"long",day:"numeric",month:"long"})}</div>`;
+    }
+    html += carteMondial(m, n);
+  }
+  if (!liste.length) html += `<div class="vide"><b>🔎</b>Aucun match pour ce filtre.</div>`;
+  html += `<p class="info" style="margin-top:18px">Calendrier officiel IHF, heures de Paris. « ✓ guide TV » : chaîne et affiche confirmées par le programme télé.</p>`;
+  el.innerHTML = html;
+  if (defiler){
+    // On se place sur le prochain jour de match
+    const prochain = liste.find(m => (m.guide ? m.guide.d : m.d) + 105*60 > n);
+    const cible = prochain && document.getElementById("mj-" + cleJour(prochain.guide ? prochain.guide.d : prochain.d));
+    if (cible && prochain !== liste[0]) cible.scrollIntoView({block:"start"}); else scrollTo({top:0});
+  }
+}
+function cleJourTs(s){ const o = paris(s); return Date.UTC(+o.year, +o.month-1, +o.day)/1000; }
+function changerVue(v, defiler){
+  vue = v; ecrire("vue", v);
+  document.body.classList.toggle("vue-mondial", v === "mondial");
+  $("mondial").hidden = v !== "mondial";
+  document.querySelectorAll(".onglet").forEach(b => b.classList.toggle("actif", b.dataset.vue === v));
+  if (v === "mondial") afficherMondial(defiler); else { afficher(); if (defiler) scrollTo({top:0}); }
+}
+document.addEventListener("click", e => {
+  const t = e.target.closest("button"); if (!t) return;
+  if (t.dataset.vue) changerVue(t.dataset.vue, true);
+  else if (t.dataset.mf){ mFiltre = t.dataset.mf; ecrire("mfiltre", mFiltre); afficherMondial(false); }
+});
+async function chargerMondial(){
+  try { const r = await fetch("data/mondial.json", {cache:"no-cache"}); if (r.ok) MONDIAL = await r.json(); } catch(e) {}
+  if (vue === "mondial") afficherMondial(!chargerMondial.fait);
+  chargerMondial.fait = true;
+}
+changerVue(vue, false);
+chargerMondial();
+setInterval(() => { if (vue === "mondial") afficherMondial(false); }, 60000);
 charger();
 setInterval(afficher, 60000);  // barre de progression et programmes terminés
-document.addEventListener("visibilitychange", () => { if (!document.hidden) charger(); });
+document.addEventListener("visibilitychange", () => { if (!document.hidden) { charger(); chargerMondial(); } });
 if ("serviceWorker" in navigator) {
   const avaitControle = !!navigator.serviceWorker.controller;
   navigator.serviceWorker.register("sw.js");

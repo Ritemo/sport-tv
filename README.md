@@ -47,6 +47,16 @@ Appli (PWA) sur GitHub Pages : https://ritemo.github.io/sport-tv/
 - **Mettre à jour** (flèche ronde en haut, ou bouton en bas de liste) : recharge le dernier programme préparé par le robot et installe la nouvelle version de l'appli s'il y en a une. Le robot, lui, passe deux fois par jour.
 - Chaque sport a son icône et sa couleur (liseré à gauche de la carte, barre de progression du programme en cours).
 
+## Onglet « Mondial hand »
+
+Le calendrier complet du Mondial de handball masculin 2027 (Allemagne, 13 au 31 janvier, 112 matchs), en heures de Paris, avec la chaîne de diffusion.
+
+- `collector/mondial_hand_2027.json` : le calendrier officiel de l'IHF (tour préliminaire avec les affiches, puis tour principal, Coupe du Président et phase finale avec des places provisoires : « 1er groupe A », « Vainqueur quart 1 »...). Chaîne par défaut : beIN SPORTS, qui a tout le tournoi ; L'Équipe montre en clair les matchs des Bleus au tour principal, un quart, une demie, la 3e place et la finale.
+- `collector/mondial.py` : à chaque passage, le robot cherche chaque match dans le guide TV (8 jours à l'avance). S'il le trouve, il note l'affiche réelle et les chaînes exactes (repère « ✓ guide TV » dans l'appli). Ce qu'il a trouvé est gardé dans `data/mondial.json`, même une fois le match passé.
+- Filtres : Tous, Les Bleus (avec leurs trois matchs possibles au tour principal selon leur place dans le groupe D), et par phase.
+- Si l'IHF change un horaire : corriger la ligne du match dans `collector/mondial_hand_2027.json` (le champ `d` est l'heure en secondes depuis 1970 ; le plus simple est de demander à Claude). Tant que l'écart avec le guide TV reste sous 45 minutes, le robot retrouve le match tout seul.
+- Après le Mondial, l'onglet peut être retiré : demander à Claude.
+
 ## Gestes courants
 
 - **Ajouter ou retirer un sport** : liste `sports_gardes` dans `config.json` (noms possibles : ceux de la liste `SPORTS` du robot). Pour écarter seulement une partie d'un sport (exemple : le rallye dans les sports mécaniques), ajouter le mot à `mots_exclus`, en minuscules sans accents.

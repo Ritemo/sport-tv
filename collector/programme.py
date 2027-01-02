@@ -408,6 +408,11 @@ def main():
         par_sport[p["sp"]] = par_sport.get(p["sp"], 0) + 1
     meta = {"maj": int(time.time()), "source": url, "programmes": nb, "chaines": len(res["chaines"]),
             "par_sport": dict(sorted(par_sport.items(), key=lambda x: -x[1])), "duree_s": round(time.time() - debut)}
+    try:  # onglet Mondial : ne doit jamais bloquer le programme
+        import mondial
+        meta["mondial_trouves"] = mondial.mettre_a_jour(res["programmes"], res["chaines"])
+    except Exception as e:  # noqa: BLE001
+        print("Mondial :", e, file=sys.stderr)
     (DATA / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1), encoding="utf-8")
     print(json.dumps(meta, ensure_ascii=False, indent=1))
 
