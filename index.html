@@ -427,7 +427,7 @@ function afficherMondial(defiler){
   let html = `<div class="hero"><span class="ballon">🤾</span><h3>Mondial de handball 2027</h3>
     <div class="sous">En Allemagne, du 13 au 31 janvier · 32 équipes · 112 matchs</div>
     <span class="compte">${compte}</span>
-    <div class="droits">📺 Tous les matchs sur beIN SPORTS. En clair sur L'Équipe : les matchs des Bleus au tour principal, un quart, une demie, la 3e place et la finale.</div></div>
+    <div class="droits">📺 Tous les matchs sur beIN SPORTS. En clair sur L'Équipe : les matchs des Bleus au tour principal, un quart, une demie, la 3e place et la finale. La chaîne beIN exacte (1, 2, MAX...) s'affiche environ une semaine avant chaque match, dès qu'elle apparaît dans le guide TV.</div></div>
     <div class="mfiltres">${PHASES.map(([k,l]) => `<button class="puce${mFiltre === k ? " actif" : ""}" data-mf="${k}">${l}</button>`).join("")}</div>`;
   if (mFiltre === "bleus") html += `<p class="minfo" style="margin:6px 2px 0">Après le 1er tour, le programme des Bleus dépend de leur place dans le groupe D : les trois possibilités sont affichées, puis remplacées par les vrais matchs dès que le guide TV les annonce.</p>`;
   let jourPrec = "", auj = cleJour(n);

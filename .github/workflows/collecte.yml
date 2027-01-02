@@ -2,8 +2,12 @@ name: Mise à jour du programme
 
 on:
   schedule:
-    - cron: "41 3 * * *"   # 4h41 heure de Paris en hiver (5h41 en été)
-    - cron: "13 15 * * *"  # 16h13 en hiver (17h13 en été), pour les changements de dernière minute
+    # Toutes les 3 heures (heures UTC ; Paris = +1 h en hiver, +2 h en été) :
+    # 1h17, 4h17, 7h17, 10h17, 13h17, 16h17, 19h17, 22h17 à Paris en hiver.
+    # GitHub retarde souvent les passages planifiés de plusieurs heures :
+    # passer souvent garantit au moins un passage chaque nuit et un le matin,
+    # pour avoir les chaînes exactes des matchs du jour (beIN SPORTS 1, 2, MAX...).
+    - cron: "17 */3 * * *"
   workflow_dispatch:         # bouton "Run workflow" pour lancer à la main
   push:                      # et dès que le robot ou ses réglages changent
     branches: [main]

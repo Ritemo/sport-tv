@@ -18,7 +18,7 @@ Appli (PWA) sur GitHub Pages : https://ritemo.github.io/sport-tv/
 |---|---|
 | `collector/programme.py` | Le robot. Télécharge le guide (environ 80 Mo), garde le sport, devine la discipline (Football, Rugby, Handball...), repère les directs et les magazines, et retire les rediffusions |
 | `config.json` | Les réglages : adresses du guide, nombre de jours, sports gardés (`sports_gardes`), mots qui écartent un programme (`mots_exclus`, par exemple MotoGP, rallye, patinage, padel), magazines gardés ou non (`garder_magazines`), rediffusions gardées ou non (`garder_rediffusions`, non par défaut), chaînes gardées (`chaines_generalistes`, où seul le sport est gardé, et `chaines_sport`), écrans de remplissage à écarter (`titres_remplissage`), ordre d'affichage |
-| `.github/workflows/collecte.yml` | Lance le robot vers 4h40 et 16h15 (heure d'hiver ; une heure de plus en été) |
+| `.github/workflows/collecte.yml` | Lance le robot toutes les 3 heures (GitHub retarde souvent les passages : ce rythme garantit un passage chaque nuit) |
 | `.github/workflows/tests.yml` | Vérifie le robot à chaque modification |
 | `index.html`, `sw.js`, `manifest.webmanifest`, `icons/` | L'appli |
 | `data/meta.json` | Journal du dernier passage : heure, nombre de programmes, nombre par sport |
